@@ -1,0 +1,753 @@
+:root {
+  --primary-color: #9333ea;
+  --secondary-color: #8b5cf6;
+  --accent-color: #a855f7;
+  --text-color: #ffffff;
+  --background-dark: #0f0c29;
+  --card-bg: rgba(25, 23, 44, 0.7);
+  --input-bg: rgba(22, 20, 40, 0.9);
+  --error-color: #ef4444;
+  --success-color: #10b981;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  background: var(--background-dark);
+  color: var(--text-color);
+  line-height: 1.5;
+  font-size: 14px;
+  /* Base font size reduced */
+  letter-spacing: -0.02em;
+}
+
+.auth-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #130f40, #0f0c29);
+  /* Added to ensure container expands fully horizontally */
+  width: 100%;
+}
+
+/* Branding Section Styles */
+.branding-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+  height: 100vh;
+  padding: 1.5rem 3%;
+  max-width: 60%;
+}
+
+.branding-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 20%;
+  /* Maintain 20% height */
+  padding: 1rem 0 0 1rem;
+  position: relative;
+  padding-bottom: 0;
+  /* Remove bottom padding to reduce gap */
+}
+
+.logo-container {
+  display: flex;
+  flex-direction: row;
+  /* Ensure horizontal layout */
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(147, 51, 234, 0.25);
+  flex-shrink: 0;
+}
+
+.branding-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.branding-text h1 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 3rem;
+  /* Increased from 2.5rem to 3rem */
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.25rem;
+  background: linear-gradient(300deg,
+      #c084fc 0%,
+      #a855f7 25%,
+      #8b5cf6 50%,
+      #9333ea 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+  /* Tighten line height */
+}
+
+.branding-text h1:hover {
+  transform: scale(1.02);
+  text-shadow: 0 6px 20px rgba(147, 51, 234, 0.6);
+}
+
+.tagline {
+  font-size: 1rem;
+  /* Increased from 0.875rem to 1rem */
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin-top: 2px;
+}
+
+.intro-section {
+  height: 30%;
+  /* Maintain 30% height allocation */
+  max-width: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  /* Changed from center to top alignment */
+  padding-left: 0;
+  text-align: left;
+  margin-top: -10px;
+  /* Add negative margin to reduce gap */
+  padding-top: 0;
+  /* Remove top padding */
+}
+
+.intro-section h2 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+  text-shadow: 0 2px 10px rgba(147, 51, 234, 0.3);
+  text-align: left;
+  /* Explicitly align the heading to the left */
+  padding-left: 1rem;
+  /* Match the padding of the branding header */
+}
+
+.intro-section p {
+  font-size: 1.6rem;
+  /* Increased from 1.4rem to 1.6rem */
+  color: var(--text-color);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  max-width: 90%;
+  padding-left: 1rem;
+}
+
+.features-section {
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.features-section h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(to right, #fff, #e2e8f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  flex-shrink: 0;
+  /* Prevent heading from shrinking */
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0.5rem;
+  /* Reduced gap to save space */
+  flex-grow: 1;
+  overflow-y: hidden;
+  /* Hide scrollbar */
+  height: calc(100% - 3rem);
+  /* Adjusted to account for heading + margin */
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 0.65rem;
+  /* Slightly reduced padding */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  /* Hide any overflow content */
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  /* Slight lift effect */
+  box-shadow: 0 10px 25px rgba(147, 51, 234, 0.2);
+  /* Purple glow effect */
+  background: rgba(255, 255, 255, 0.07);
+  /* Slightly lighter background */
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  /* Highlighted border */
+}
+
+.feature-icon {
+  font-size: 1.8rem;
+  /* Slightly reduced from 2rem */
+  margin-bottom: 0.5rem;
+  /* Reduced from 0.75rem */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.2);
+  /* Enlarge the icon on hover */
+}
+
+.feature-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  text-align: center;
+  /* Center the text content */
+}
+
+.feature-content h3 {
+  font-family: 'General Sans', sans-serif;
+  font-size: 1rem;
+  /* Slightly reduced size */
+  margin-bottom: 0.3rem;
+  /* Reduced margin */
+  color: white;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+}
+
+.feature-content p {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  /* Increased from 0.85rem */
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  transition: color 0.3s ease;
+  /* Smooth color transition */
+}
+
+.feature-card:hover .feature-content h3 {
+  color: var(--primary-color);
+  /* Change heading color on hover */
+}
+
+.feature-card:hover .feature-content p {
+  color: rgba(255, 255, 255, 0.9);
+  /* Make text more visible on hover */
+}
+
+/* Login Section Styles */
+.login-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(15, 12, 41, 0.95);
+  backdrop-filter: blur(10px);
+  height: 100vh;
+  min-width: 40%;
+}
+
+.login-card {
+  width: 60%;
+  /* Changed from fixed width to 60% of the login section */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(10px);
+}
+
+/* Login specific styles - 60% height */
+.login-form {
+  height: 60%;
+  overflow-y: hidden;
+  /* Hide scrollbar for login */
+}
+
+/* Signup specific styles - 65% height */
+.signup-form {
+  height: 65%;
+  overflow-y: hidden;
+  /* Hide scrollbar for signup */
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 1rem;
+  /* Reduced from 1.5rem */
+}
+
+.login-header h2 {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2rem;
+  /* Increased from 1.75rem */
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.login-header p {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  /* Increased from 1rem */
+  letter-spacing: -0.01em;
+}
+
+.google-login-btn {
+  width: 100%;
+  padding: 0.875rem;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  /* Increased from 0.875rem */
+  margin-bottom: 1rem;
+  height: 48px;
+}
+
+.google-login-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--primary-color);
+}
+
+.google-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 1rem 0;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.divider span {
+  padding: 0 0.75rem;
+  font-size: 1rem;
+  /* Increased from 0.85rem */
+}
+
+.form-group {
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.form-group label {
+  font-family: 'Outfit', sans-serif;
+  position: absolute;
+  left: 12px;
+  top: 6px;
+  font-size: 0.85rem;
+  /* Increased from 0.75rem */
+  color: rgba(255, 255, 255, 0.6);
+  transition: all 0.2s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.form-group input {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+  padding: 24px 12px 6px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: white;
+  font-size: 1rem;
+  /* Increased from 0.875rem */
+  transition: all 0.2s ease;
+  line-height: 1.2;
+  height: 48px;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(147, 51, 234, 0.2);
+}
+
+.form-group input:focus+label,
+.form-group input:not(:placeholder-shown)+label {
+  transform: translateY(-2px) scale(0.85);
+  color: var(--primary-color);
+}
+
+.form-group input::placeholder {
+  color: transparent;
+}
+
+.form-group:hover input:not(:focus) {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.password-input {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 2px;
+  font-size: 1rem;
+  /* Increased from 0.875rem */
+  z-index: 2;
+}
+
+.toggle-password:hover {
+  color: var(--primary-color);
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+  /* Increased from 0.85rem */
+  cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+.forgot-password {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-size: 0.95rem;
+  /* Increased from 0.85rem */
+  transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.submit-btn {
+  font-family: 'Outfit', sans-serif;
+  width: 100%;
+  padding: 0.875rem;
+  background: var(--primary-color);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-size: 1.1rem;
+  /* Increased from 1rem */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin: 0.75rem 0 1rem;
+  height: 48px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--secondary-color);
+  transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.switch-auth {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+  /* Increased from 0.85rem */
+}
+
+.switch-auth a {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.switch-auth a:hover {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--error-color);
+  padding: 0.6rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  /* Increased from 0.85rem */
+  text-align: center;
+}
+
+.success-message {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success-color);
+  padding: 0.6rem;
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  /* Increased from 0.85rem */
+  text-align: center;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (min-width: 1441px) {
+
+  /* Styles for large desktop screens */
+  .branding-section {
+    padding: 2rem 5%;
+  }
+
+  .intro-section h2 {
+    font-size: 2.5rem;
+  }
+
+  .intro-section p {
+    font-size: 1rem;
+    max-width: 80%;
+  }
+
+  .features-grid {
+    gap: 1rem;
+    /* More spacing on larger screens */
+  }
+
+  .feature-card {
+    padding: 1rem;
+  }
+
+  .feature-content h3 {
+    font-size: 1.15rem;
+  }
+
+  .feature-content p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 1280px) {
+  .login-card {
+    width: 70%;
+    /* Slightly larger on smaller laptops */
+  }
+
+  .login-form {
+    width: 70%;
+    height: 60%;
+  }
+
+  .signup-form {
+    width: 70%;
+    height: 70%;
+    /* Increase height on smaller screens */
+  }
+}
+
+@media (max-width: 1200px) {
+
+  /* Styles for medium screens */
+  .branding-section,
+  .login-section {
+    max-width: 50%;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* Keep two columns */
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* Keep two columns */
+    gap: 0.6rem;
+    /* Slightly reduce gap */
+  }
+
+  .branding-section,
+  .login-section {
+    padding: 1.5rem;
+  }
+
+  .feature-card {
+    padding: 0.6rem;
+  }
+
+  .login-card {
+    width: 80%;
+  }
+
+  .login-form {
+    width: 80%;
+    height: 60%;
+  }
+
+  .signup-form {
+    width: 80%;
+    height: 75%;
+    /* Further increase height on even smaller screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-container {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .branding-section,
+  .login-section {
+    padding: 1rem;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .branding-section {
+    min-height: 100vh;
+    /* Ensure full height on mobile */
+    display: flex;
+    flex-direction: column;
+  }
+
+  .branding-header {
+    height: auto;
+    min-height: 20vh;
+    /* 20% of viewport height on mobile */
+    margin-bottom: 0;
+    /* Remove margin to reduce gap on mobile */
+  }
+
+  .intro-section {
+    height: auto;
+    min-height: 30vh;
+    /* 30% of viewport height on mobile */
+    margin-top: -10px;
+    /* Consistent negative margin on mobile */
+  }
+
+  .features-section {
+    height: auto;
+    min-height: 50vh;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    /* Switch to single column on mobile */
+    height: auto;
+    /* Don't restrict height on mobile */
+  }
+
+  .login-card {
+    width: 85%;
+    height: auto;
+    /* Auto height on mobile */
+    max-width: 100%;
+    /* Allow card to be wider on mobile */
+  }
+
+  .login-form,
+  .signup-form {
+    width: 85%;
+    height: auto;
+    /* Auto height on mobile */
+    max-height: 90vh;
+    /* Prevent excessive height on mobile */
+    overflow-y: auto;
+    /* Allow scrolling on mobile if needed */
+  }
+}

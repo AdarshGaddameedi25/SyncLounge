@@ -1,0 +1,3 @@
+.env
+config/*firebase-adminsdk*.json
+config/firebase-service-account.json
